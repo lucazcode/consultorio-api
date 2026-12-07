@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    # PostgreSQL local (suba com `docker compose up -d` na raiz do projeto).
+    # Para usar outro banco, defina SPRING_DATASOURCE_URL, SPRING_DATASOURCE_USERNAME
+    # e SPRING_DATASOURCE_PASSWORD. Os valores abaixo são apenas para desenvolvimento.
+    url: jdbc:postgresql://localhost:5432/consultorio
+    driver-class-name: org.postgresql.Driver
+    username: consultorio
+    password: consultorio
+  jpa:
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:dev-secret-apenas-para-desenvolvimento-nao-usar-em-producao-0123456789}
+    expiration: 8h
+  cors:
+    allowed-origins: http://localhost:8081,http://localhost:19006,http://localhost:3000,http://127.0.0.1:8081,http://127.0.0.1:19006,http://127.0.0.1:3000
+  openapi:
+    publico: true
+  seed:
+    enabled: true

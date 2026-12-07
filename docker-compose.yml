@@ -1,0 +1,26 @@
+# PostgreSQL local para desenvolvimento (perfil dev da API).
+#   Subir:            docker compose up -d
+#   Parar:            docker compose down
+#   Zerar os dados:   docker compose down -v
+services:
+  db:
+    image: postgres:16
+    container_name: consultorio-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: consultorio
+      POSTGRES_USER: consultorio
+      POSTGRES_PASSWORD: consultorio
+    ports:
+      # Exposto apenas em localhost. Para mudar a porta: DB_PORT=5433 docker compose up -d
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      - consultorio-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  consultorio-pgdata:

@@ -1,0 +1,26 @@
+spring:
+  # datasource: fornecido pelo Testcontainers (@ServiceConnection) em PostgresContainerConfig
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    show-sql: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+app:
+  jwt:
+    secret: test-secret-para-testes-automatizados-com-mais-de-32-bytes-0123456789
+    expiration: 1h
+  cors:
+    allowed-origins: http://localhost:3000
+  anotacao:
+    max-length: 5000
+  login-rate-limit:
+    max-tentativas: 100
+    janela: 1m
+  openapi:
+    publico: true
+  seed:
+    enabled: false
